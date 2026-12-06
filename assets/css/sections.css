@@ -92,6 +92,9 @@
 }
 
 .building__figure figcaption {
+  width: fit-content;
+  padding-inline: .25rem;
+  background: var(--bg);
   font-size: var(--fs-small);
 }
 
