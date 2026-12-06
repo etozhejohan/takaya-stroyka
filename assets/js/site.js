@@ -21,5 +21,10 @@
     }
   });
 
+  function closeOutside(event) {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  }
+  document.addEventListener('pointerdown', closeOutside);
+  document.addEventListener('focusin', closeOutside);
   menu.closest('.masthead').classList.add('masthead--enhanced');
 })();

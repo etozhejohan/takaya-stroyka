@@ -1,0 +1,86 @@
+html { scroll-padding-top: 2rem; }
+body { overflow-wrap: anywhere; }
+a { color: var(--accent-deep); }
+a:hover { text-decoration-thickness: 2px; }
+.document-bar { border-block-end: 1px solid var(--line); }
+.document-bar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  padding-block: 1rem;
+}
+.document-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: var(--fs-small);
+}
+.document-bar .wordmark {
+  gap: .7rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.document-title { padding-block: clamp(2rem, 6vw, 5rem); }
+.document-title p { margin-top: 1rem; color: var(--ink-2); }
+.document-layout {
+  display: grid;
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-bottom: var(--section-pad);
+}
+nav { display: grid; border-top: 2px solid var(--accent); }
+nav a {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-block: .75rem;
+  border-bottom: 1px solid var(--line);
+  font-size: .95rem;
+  font-weight: 510;
+  text-decoration: none;
+}
+nav a:hover { text-decoration: underline; }
+.document-content { max-width: 46rem; line-height: 1.7; }
+section + section {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line-strong);
+}
+h2, h3 { line-height: 1.18; letter-spacing: -.025em; font-weight: 600; }
+h2 { font-size: clamp(1.55rem, 1rem + 1.6vw, 2.5rem); }
+h3 { margin-top: 2rem; font-size: var(--fs-h4); }
+section p { margin-top: .9rem; }
+dl { margin-top: 1.4rem; }
+dl > div {
+  display: grid;
+  gap: .35rem 1rem;
+  padding-block: .9rem;
+  border-bottom: 1px solid var(--line);
+}
+dt { color: var(--ink-2); }
+dd { white-space: pre-line; font-weight: 470; }
+.owner-note { color: var(--ink-2); font-size: .95rem; }
+dl:has([data-field="legal.name"]:not(:empty)):has([data-field="legal.address"]:not(:empty)):has([data-field="legal.email"]:not(:empty)) + .owner-note {
+  display: none;
+}
+.references { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .94rem; }
+.references a { padding-block: .3rem; }
+footer.document-bar { border-top: 1px solid var(--line); }
+@media (min-width: 38rem) {
+  dl > div { grid-template-columns: minmax(11rem, 35%) minmax(0, 1fr); }
+}
+@media (min-width: 56rem) {
+  .document-layout { grid-template-columns: minmax(15rem, .42fr) minmax(0, 1fr); }
+  nav { position: sticky; top: 2rem; }
+}
+@media print {
+  .document-bar, nav, .skip-link { display: none; }
+  .document-layout { display: block; }
+  h2, h3, dt { break-after: avoid; }
+  dl > div { break-inside: avoid; }
+  a { color: inherit; }
+}

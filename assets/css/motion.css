@@ -1,0 +1,151 @@
+/* Each effect runs once. The underlying layout stays readable before JS loads. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes ts-rise {
+    from { opacity: .5; translate: 0 14px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes ts-rule {
+    from { scale: 0 1; }
+    to { scale: 1 1; }
+  }
+
+  @keyframes ts-draw {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+
+  @keyframes ts-build {
+    from { clip-path: inset(100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+
+  @keyframes ts-seat-roof {
+    from { opacity: 0; translate: 0 -18px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes ts-photo {
+    from { opacity: .6; clip-path: inset(0 7% 0 0); }
+    to { opacity: 1; clip-path: inset(0); }
+  }
+
+  .hero__title > span,
+  .hero__title:not(:has(> span)),
+  .hero__intro,
+  .hero__actions {
+    animation: ts-rise .68s var(--ease-out) backwards;
+  }
+
+  .hero__title > span:nth-child(2) { animation-delay: 75ms; }
+  .hero__title > span:nth-child(n+3) { animation-delay: 130ms; }
+  .hero__intro { animation-delay: 140ms; }
+  .hero__actions { animation-delay: 195ms; }
+
+  .ts-arrived:not(.building__drawing, .portfolio__figure, :target) {
+    animation: ts-rise .65s var(--ease-out) backwards;
+  }
+
+  .services__card.ts-arrived:nth-child(even),
+  .building__list > .ts-arrived:nth-child(2) { animation-delay: 60ms; }
+  .building__list > .ts-arrived:nth-child(3) { animation-delay: 115ms; }
+
+  .portfolio__figure.ts-arrived img {
+    animation: ts-photo .85s var(--ease-out) backwards;
+  }
+
+  .hero__actions:focus-within,
+  .ts-arrived:focus-within,
+  .portfolio__figure.ts-arrived:focus-within img {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+
+  .building__drawing.ts-arrived .building__ground {
+    transform-origin: left;
+    animation: ts-rule .55s var(--ease-out) backwards;
+  }
+
+  .building__drawing.ts-arrived .building__base {
+    animation: ts-draw .45s .11s var(--ease-out) backwards;
+  }
+
+  .building__drawing.ts-arrived .building__walls {
+    animation: ts-build .49s .32s var(--ease-out) backwards;
+  }
+
+  .building__drawing.ts-arrived .building__opening {
+    animation: ts-draw .43s .62s var(--ease-out) backwards;
+  }
+
+  .building__drawing.ts-arrived .building__roof {
+    animation: ts-seat-roof .55s .66s var(--ease-out) backwards;
+  }
+
+  .building__drawing.ts-arrived .building__levels > span {
+    animation: ts-draw .38s .87s var(--ease-out) backwards;
+  }
+
+  .building__drawing.ts-arrived .building__levels > span:nth-child(2) { animation-delay: .58s; }
+  .building__drawing.ts-arrived .building__levels > span:nth-child(3) { animation-delay: .32s; }
+
+  .questions__list summary::after { transition: transform .3s var(--ease); }
+  .questions__list details[open] > p { animation: ts-rise .32s var(--ease-out); }
+
+  @supports (animation-timeline: view()) {
+    .building__list { position: relative; }
+
+    .building__list::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      background: var(--ink);
+      transform-origin: left;
+      animation: ts-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+      pointer-events: none;
+    }
+  }
+}
+
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .masthead__nav a:not(.btn) {
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: left calc(50% + .9em);
+    background-size: 0 1px;
+    transition: color .2s, background-size .35s var(--ease-out);
+  }
+
+  .masthead__nav a:not(.btn):is(:hover, :focus-visible) { background-size: 100% 1px; }
+
+  .services__card {
+    position: relative;
+    transition: border-color .25s;
+  }
+
+  .services__card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      13rem circle at var(--motion-x, 50%) var(--motion-y, 50%),
+      color-mix(in srgb, var(--accent) 6%, transparent),
+      transparent
+    );
+    opacity: 0;
+    transition: opacity .32s;
+  }
+
+  .services__card:hover { border-color: var(--accent); }
+  .services__card:hover::before { opacity: 1; }
+  .services__material { transition: translate .38s var(--ease-out), box-shadow .38s var(--ease-out); }
+  .services__card:hover .services__material {
+    translate: -2px -3px;
+    box-shadow: 3px 4px var(--accent);
+  }
+}

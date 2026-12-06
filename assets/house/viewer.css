@@ -1,0 +1,83 @@
+[data-house] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-house] .house-canvas {
+  position: absolute;
+  inset: 0 0 62px;
+  width: 100%;
+  height: calc(100% - 62px);
+  visibility: hidden;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+
+[data-house] .house-canvas.is-dragging { cursor: grabbing; }
+[data-house] .house-tools {
+  display: none;
+  position: absolute;
+  inset: auto 0 8px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--ink, #17232e);
+}
+
+[data-house].house-ready .house-fallback { visibility: hidden; }
+[data-house].house-ready .house-canvas { visibility: visible; }
+[data-house].house-ready .house-tools { display: flex; }
+
+[data-house] .house-tools button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 42px;
+  min-height: 44px;
+  padding: 0 .25rem;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 4px;
+  background: var(--surface, #fff);
+  color: inherit;
+  font: 500 1.27rem/1 Arial, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .18s, color .18s;
+}
+
+[data-house] .house-tools .house-roof {
+  padding-inline: .8rem;
+  font: 500 .82rem/1.12 var(--font, sans-serif);
+  max-width: 9rem;
+  margin-inline-start: .25rem;
+}
+
+[data-house] .house-tools button:is(:hover, [aria-pressed="true"]) {
+  background: var(--accent, #1747d1);
+  color: var(--accent-ink, #fff);
+}
+
+[data-house] :is(button, canvas):focus-visible {
+  outline: 2px solid var(--focus, #1747d1);
+  outline-offset: -3px;
+}
+
+.house-screen-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 410px) {
+  [data-house] .house-tools { gap: 2px; }
+  [data-house] .house-tools button { min-width: clamp(33px, 10.5vw, 40px); }
+  [data-house] .house-tools .house-roof { padding-inline: .35rem; font-size: .76rem; margin-inline-start: 1px; }
+}
+
+@media print {
+  [data-house].house-ready .house-fallback { visibility: visible; }
+  [data-house].house-ready :is(.house-canvas, .house-tools) { display: none; }
+}
+
