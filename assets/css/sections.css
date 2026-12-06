@@ -1,0 +1,276 @@
+.services {
+  border-top: 1px solid var(--line);
+}
+
+.services__head {
+  max-width: 52rem;
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--s-4);
+}
+
+.services__card {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--s-3);
+  padding: clamp(1.4rem, 3.2vw, 2.8rem);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.services__card p {
+  max-width: 35em;
+  color: var(--ink-2);
+}
+
+.services__material {
+  display: block;
+  width: 3.4rem;
+  height: 2rem;
+  margin-bottom: var(--s-4);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.services__material--blocks {
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor);
+  background-position: center, 33% top, 67% bottom;
+  background-size: 100% 1px, 1px 50%, 1px 50%;
+  background-repeat: no-repeat;
+}
+
+.services__material--concrete {
+  background-image: repeating-linear-gradient(-45deg, transparent 0 7px, currentColor 7px 8px);
+}
+
+.building__layout,
+.portfolio__layout,
+.questions__layout,
+.contact__layout {
+  display: grid;
+  align-items: start;
+  gap: clamp(1.8rem, 4vw, 5rem);
+}
+
+.building__head {
+  margin-bottom: var(--s-5);
+}
+
+.building__list {
+  border-top: 1px solid var(--line);
+}
+
+.building__list > div {
+  padding-block: .85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.building__list dt {
+  font-weight: 580;
+}
+
+.building__list dd {
+  color: var(--ink-2);
+}
+
+.building__figure {
+  --drawing-grid: 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line-strong);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: var(--drawing-grid) var(--drawing-grid);
+}
+
+.building__figure figcaption {
+  font-size: var(--fs-small);
+}
+
+.building__drawing {
+  position: relative;
+  min-height: 10rem;
+  aspect-ratio: 1.65;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.building__roof,
+.building__walls,
+.building__base,
+.building__ground {
+  position: absolute;
+  border: 1px solid currentColor;
+  background-color: var(--bg);
+}
+
+.building__roof {
+  inset: 20% 27% auto 5%;
+  height: 8%;
+}
+
+.building__walls {
+  inset: 28% 32% 29% 10%;
+}
+
+.building__opening {
+  position: absolute;
+  inset: 17% 15% 0 auto;
+  width: 40%;
+  border: 1px solid currentColor;
+  border-bottom: 0;
+  background: linear-gradient(90deg, transparent calc(50% - .5px), currentColor calc(50% - .5px), currentColor calc(50% + .5px), transparent calc(50% + .5px));
+}
+
+.building__base {
+  inset: 71% 28% 20% 6%;
+  background-image: repeating-linear-gradient(-45deg, transparent 0 5px, var(--line-strong) 5px 6px);
+}
+
+.building__ground {
+  inset: 80% 6% auto 2%;
+  border: 0;
+  border-top: 1px dashed currentColor;
+  background: transparent;
+}
+
+.building__levels {
+  position: absolute;
+  inset: 17% 0 25% 63%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: end;
+  font-size: .75rem;
+  text-align: end;
+}
+
+.building__levels span {
+  padding-inline: .24rem;
+  background: var(--bg);
+}
+
+.portfolio__layout {
+  align-items: center;
+}
+
+.portfolio__figure img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--bg-2);
+}
+
+.portfolio__figure figcaption {
+  padding-block: .55rem;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+
+.portfolio__content {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-4);
+}
+
+.portfolio__content .btn {
+  margin-top: var(--s-2);
+}
+
+.questions__list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.questions__list details {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.questions__list summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.4rem;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: 3.75rem;
+  padding: .8rem 0;
+  cursor: pointer;
+  font-weight: 580;
+  list-style: none;
+}
+
+.questions__list summary::-webkit-details-marker {
+  display: none;
+}
+
+.questions__list summary::after {
+  content: "";
+  width: .68rem;
+  height: .68rem;
+  justify-self: center;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  color: var(--accent);
+  transform: translateY(-.15rem) rotate(45deg);
+}
+
+.questions__list details[open] summary::after {
+  transform: translateY(.15rem) rotate(225deg);
+}
+
+.questions__list details > p {
+  max-width: 43em;
+  padding: 0 1.75rem 1.2rem 0;
+  color: var(--ink-2);
+}
+
+.contact__layout {
+  align-items: center;
+  justify-items: start;
+}
+
+.contact__content {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.contact__email {
+  max-width: calc(100% - var(--depth));
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 48rem) {
+  .building__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+  }
+
+  .portfolio__layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .questions__layout {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  }
+
+  .contact__layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 22rem) {
+  .building__levels {
+    font-size: .65rem;
+  }
+
+  .contact__email {
+    padding-inline: .85rem;
+    font-size: var(--fs-small);
+  }
+}
